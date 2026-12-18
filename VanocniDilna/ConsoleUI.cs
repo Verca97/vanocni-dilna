@@ -52,7 +52,7 @@ public class ConsoleUI
         } while (nazevDarku.IsWhiteSpace() == false);
 
         Console.WriteLine(VypisDarku());
-        Console.WriteLine("Dárků v seznamu máš: " + PocetDarku);
+        Console.WriteLine("Dárků v seznamu máš: " + PocetDarku + ". Celkem to bude stát " + CelkovaCena() + "Kč.");
         Console.WriteLine("Pro ukončení programu napiš enter");
         Console.ReadKey();
 
@@ -70,6 +70,17 @@ public class ConsoleUI
         }
 
         return vypis.ToString();
+    }
+
+    public double CelkovaCena()
+    {
+        double cena = 0;
+        foreach (Darek darek in _seznamDarku)
+        {
+            cena += darek.Cena;
+        }
+
+        return cena;
     }
     
     
