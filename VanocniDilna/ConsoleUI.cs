@@ -5,9 +5,17 @@ namespace VanocniDilna;
 public class ConsoleUI
 {
     private List<string> _seznamDarku;
+    private int _pocetDarku;
     public ConsoleUI()
     {
+        PocetDarku = 0;
         NacteniDarku();
+    }
+
+    private int PocetDarku
+    {
+        get => _pocetDarku;
+        set => _pocetDarku = value;
     }
 
     public void NacteniDarku()
@@ -23,11 +31,16 @@ public class ConsoleUI
             if (nazevDarku.IsWhiteSpace() != true)
             {
                 _seznamDarku.Add(nazevDarku);
+                PocetDarku++;
+
             }
         } while (nazevDarku.IsWhiteSpace() == false);
 
         Console.WriteLine(VypisDarku());
-        
+        Console.WriteLine("Dárků v seznamu máš: " + PocetDarku);
+        Console.WriteLine("Pro ukončení programu napiš enter");
+        Console.ReadKey();
+
 
     }
 
@@ -43,5 +56,8 @@ public class ConsoleUI
 
         return vypis.ToString();
     }
+    
+    
+    
     
 }
