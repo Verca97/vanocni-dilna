@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace VanocniDilna;
 
 public class ConsoleUI
@@ -13,7 +15,6 @@ public class ConsoleUI
         _seznamDarku = new List<string>();
         Console.OutputEncoding = System.Text.Encoding.UTF8;
         Console.WriteLine("Veselé Vánoce!");
-        
         string nazevDarku = null;
         do
         { 
@@ -24,7 +25,23 @@ public class ConsoleUI
                 _seznamDarku.Add(nazevDarku);
             }
         } while (nazevDarku.IsWhiteSpace() == false);
+
+        Console.WriteLine(VypisDarku());
         
+
+    }
+
+    public string VypisDarku()
+    {
+        int pocet = 1;
+        StringBuilder vypis = new StringBuilder();
+        foreach (string darek in _seznamDarku)
+        {
+            vypis.Append(pocet + ". " + darek + ", ");
+            pocet++;
+        }
+
+        return vypis.ToString();
     }
     
 }
