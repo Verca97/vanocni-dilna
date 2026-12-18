@@ -10,7 +10,7 @@ public class Darek
         get { return _cena; }
         set
         {
-            if (value > -1)
+            if (value >= 0)
             {
                 _cena = value;
             }
